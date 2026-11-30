@@ -12,6 +12,7 @@
 | 인스타 건강(@drkim_world, 2026-11-29) | `HEALTH_IG_ACCESS_TOKEN`·`HEALTH_IG_USER_ID`·`HEALTH_IG_APP_SECRET` (site) | 건강월드 쇼츠 → 릴스(`ig-reels.yml`, health-yt-run upload 뒤 자동) | 60일 → `token-refresh.yml` 같이 갱신 | 7-2장 |
 | 페이스북 페이지 | `FB_PAGE_TOKEN`·`FB_PAGE_ID` (site) | 릴스·카드 게시·댓글(social.yml·social-comments.yml·comment-ai.yml·weekly-ai.yml) | 시스템 사용자(kimworld-bot) 토큰 — 만료 없음 | 7장 |
 | 블로거 | `BLOGGER_REFRESH_TOKEN`·`BLOGGER_CLIENT_SECRET`(또는 `GOOGLE_CLIENT_ID`·`GOOGLE_CLIENT_SECRET`) (site) | 리포트 게시(blogger.yml) | Google 갱신 토큰(유튜브와 같은 규칙) | 8장, 사이트 docs/blogger-guide.md |
+| 블로거 건강(김박사 월드 아카이브, 2026-11-29) | 블로거와 같은 `BLOGGER_REFRESH_TOKEN` (site) | 건강월드 글 게시(`blogger-health.yml` check/post, 하루 2편) | 블로거와 같음 | 미디어 skill/health/HEALTH_CHANNEL.md 4.21 |
 | 텔레그램 @drkimworld | `TELEGRAM_BOT_TOKEN` (site) | 새 리포트 게시(telegram.yml) | 만료 없음(BotFather에서 폐기 전까지) | 9장 |
 | 자동 갱신 도구 | `GH_SECRETS_PAT` (site) | token-refresh.yml이 비밀값을 바꿀 때 | 운영자가 정한 만료일 — 만료되면 Threads·인스타 자동 갱신이 멈춤 | 7장 |
 
