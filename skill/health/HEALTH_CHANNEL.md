@@ -346,7 +346,7 @@ YT_CLIENT_ID="$HEALTH_YT_CLIENT_ID" YT_CLIENT_SECRET="$HEALTH_YT_CLIENT_SECRET" 
 - **2026-11-30 운영자 "알아서 판단해서 결정" → 새 글 중단(선택 A).** 장문 SEO·논문 정리·가격 비교는 건강몰(health.drkimworld.com) 칼럼으로 모은다(한 도메인에 권위 집중, 블로그의 6월 글 93개와 섞이지 않게). 이미 올린 코엔자임Q10 글은 둔다. 네이버 초안(아래)은 계속.
 - **블로그**: https://drkimworld-archive.blogspot.com/ (블로그 ID 5216010826772531467, 기존 글 94개). 주식 블로그(사이트 `blogger.yml`, 7073807355015585186)와 따로다 — 주식 글을 여기 올리지 않고, 건강 글을 주식 블로그에 올리지 않는다.
 - **목적**: 검색(구글·네이버 검색 노출)으로 들어온 사람을 성분별 가이드(건강몰)로. 유튜브 쇼츠와 달리 **글 안 링크가 바로 눌린다**.
-- **키**: 새 키 없음. 사이트 저장소 `BLOGGER_REFRESH_TOKEN`(같은 Google 계정, 범위 blogger)을 그대로 쓴다. `invalid_grant`면 사이트 docs/blogger-guide.md 재발급(운영자).
+- **키**(11-30 갱신): 이 블로그는 주식 블로그와 **다른 Google 계정(M) 소유**라 전용 갱신 토큰 `HEALTH_BLOGGER_REFRESH_TOKEN`(사이트 Secrets)을 쓴다. 주식 블로그 토큰 `BLOGGER_REFRESH_TOKEN`으로는 403. 재발급: 운영자가 휴대폰으로 Google 승인 주소(`redirect_uri=https://api.drkimworld.com/v1/auth/google/callback`, `scope=…/auth/blogger`, `access_type=offline&prompt=consent&state=manual`) → '코드 복사' 화면 → `ig-connect.yml` target `blogger-health`. 워크플로가 이 계정의 쓰기 권한을 확인한 뒤 저장. 첫 글 게시 확인: 2026-11-30 코엔자임Q10 혈압.
 - **통로**(사이트 저장소 `blogger-health.yml`, REST dispatch):
   1. 글 파일을 사이트 저장소 `social/blogger_health/queue/<slug>.html`로 커밋(main). 첫 줄은 `<!-- title: 제목 | labels: 비타민D, 영양제 -->`, 그다음 본문 HTML.
   2. `gh api -X POST repos/phdkimworld/kimworld-site/actions/workflows/blogger-health.yml/dispatches -f ref=main -f "inputs[mode]=post" -f "inputs[file]=social/blogger_health/queue/<slug>.html"`
