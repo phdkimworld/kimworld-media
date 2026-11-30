@@ -9,6 +9,7 @@
 | Threads | `THREADS_ACCESS_TOKEN`·`THREADS_USER_ID` (site) | 게시·댓글 목록·답글(social.yml·social-comments.yml·comment-ai.yml·weekly-ai.yml) | 장기 토큰 60일 → `token-refresh.yml`이 매달 1·15일 자동 갱신 | 7장 |
 | Threads 두 번째(@drkimworld, 2026-11-25) | `DRKIM_THREADS_ACCESS_TOKEN` (site) | 토큰 확인·한 글 게시(`threads-drkim.yml` mode ping/post) — 용도(어떤 글을 올릴지)는 운영자가 정한 뒤 붙인다 | 60일 → `token-refresh.yml`이 같이 갱신 | 7장 |
 | 인스타그램 | `IG_ACCESS_TOKEN`·`IG_USER_ID` (site) | 릴스·카드 게시·댓글(social.yml·social-comments.yml·weekly-ai.yml), 권한 확인 `ig-perm-check.yml` | 60일 → 같은 자동 갱신 | 7장 |
+| 인스타 건강(@drkim_world, 2026-11-29) | `HEALTH_IG_ACCESS_TOKEN`·`HEALTH_IG_USER_ID`·`HEALTH_IG_APP_SECRET` (site) | 건강월드 쇼츠 → 릴스(`ig-reels.yml`, health-yt-run upload 뒤 자동) | 60일 → `token-refresh.yml` 같이 갱신 | 7-2장 |
 | 페이스북 페이지 | `FB_PAGE_TOKEN`·`FB_PAGE_ID` (site) | 릴스·카드 게시·댓글(social.yml·social-comments.yml·comment-ai.yml·weekly-ai.yml) | 시스템 사용자(kimworld-bot) 토큰 — 만료 없음 | 7장 |
 | 블로거 | `BLOGGER_REFRESH_TOKEN`·`BLOGGER_CLIENT_SECRET`(또는 `GOOGLE_CLIENT_ID`·`GOOGLE_CLIENT_SECRET`) (site) | 리포트 게시(blogger.yml) | Google 갱신 토큰(유튜브와 같은 규칙) | 8장, 사이트 docs/blogger-guide.md |
 | 텔레그램 @drkimworld | `TELEGRAM_BOT_TOKEN` (site) | 새 리포트 게시(telegram.yml) | 만료 없음(BotFather에서 폐기 전까지) | 9장 |
@@ -122,6 +123,23 @@
   5. 넣은 뒤 세션이 ping으로 확인.
 - **휴대폰만으로 재발급(2026-11-26, 삭제 권한 threads_delete 포함)**: 사이트 `threads-connect.yml` + `scripts/threads_connect.py`(인스타 `ig-connect.yml`과 같은 방식). 한 번만 준비: Meta 개발자 → phdkimworld-poster → Threads 사용 사례 → 권한에 threads_delete 추가, 설정의 '리디렉션 콜백 URL'에 `https://drkimworld.com/`, Threads 앱 시크릿을 사이트 비밀값 `THREADS_APP_SECRET`에(운영자). 그다음은 `python3 scripts/threads_connect.py url` 주소를 휴대폰에서 열어 @drkimworld로 허용 → 넘어간 drkimworld.com 주소(?code=…, 1시간·1회용)를 세션에 주면 세션이 threads-connect.yml(code 입력)을 돌리고, 워크플로가 토큰을 출력 없이 `DRKIM_THREADS_ACCESS_TOKEN`에 넣는다. 확인은 threads-drkim.yml ping, 지우기는 mode=delete(ids).
 - 운영자 맥 두 대 모두 Claude in Chrome이 붙어 있다(list_connected_browsers의 Browser 1·2). 운영자가 원격으로 보는 맥이 어느 쪽인지 먼저 확인하고 그 브라우저를 고른다(2026-11-25 Browser 1이 원격 화면 맥).
+
+## 7-2. 건강 인스타 @drkim_world (2026-11-29 연결, 운영자 "인스타 접근 지침 작성")
+- **계정 셋을 섞지 않는다.** 인스타 @drkimworld = 본 채널 리포트(`IG_*`, social.yml). 인스타 **@drkim_world = 건강월드(영양제) 전용**(`HEALTH_IG_*`). 다른 쪽 토큰으로 게시하지 않는다. 유튜브 키도 건강은 `HEALTH_YT_*`만.
+- 계정 유형: 크리에이터(MEDIA_CREATOR). 연결 방식: Meta 앱 phdkimworld-poster의 **Instagram 로그인 API**(인스타 앱 phdkimworld-poster-IG, 앱 ID 1760771078519770, 개발 모드 — @drkim_world 는 인스타 테스터). 권한: instagram_business_basic·content_publish·manage_comments·manage_insights. 페이스북 페이지 연결은 필요 없다.
+- 키(사이트 저장소 Secrets, 값 출력 금지): `HEALTH_IG_ACCESS_TOKEN`(장기 60일, token-refresh.yml 이 매달 1·15일 graph.instagram.com refresh_access_token 으로 갱신), `HEALTH_IG_USER_ID`, `HEALTH_IG_APP_SECRET`(재연결 때만 씀).
+- **통로(사이트 `ig-reels.yml` + `scripts/ig_reels.py`)**:
+  ```bash
+  # 주소 시험(게시 안 함): 릴리스의 <slug>__short.mp4 를 인스타가 받아 가는지
+  gh api -X POST repos/phdkimworld/kimworld-site/actions/workflows/ig-reels.yml/dispatches -f ref=main -f "inputs[tag]=hw-2026-11-20" -f "inputs[mode]=check" -f "inputs[only]=<slug>"
+  # 게시: meta.json 의 쇼츠 중 mp4 자산이 있고 아직 안 올린 것 최대 2편(기록 = 릴리스 자산 ig_reels.json)
+  gh api -X POST repos/phdkimworld/kimworld-site/actions/workflows/ig-reels.yml/dispatches -f ref=main -f "inputs[tag]=hw-2026-11-20" -f "inputs[mode]=post"
+  ```
+  결과는 실행 주석(토큰 확인 실패·컨테이너 실패·'릴스 게시 <slug> → media <id>'). **health-yt-run.yml upload 가 끝나면 mp4 자산이 있을 때 자동으로 mode=post 를 부른다** — 제작 세션은 따로 할 일 없음. 단 업로드 직후 mp4 자산을 지우면 릴스가 못 올라가니, 릴스 게시 주석을 본 뒤 지운다.
+- 캡션(자동): 제목(#Shorts 뺌) + '성분별 기준표·제품 목록은 프로필 링크(김박사 건강몰)에서.' + 설명란의 ※ 안내 줄 최대 2개 + 태그 5개. 쿠팡 링크·가격·효능 문장 없음(인스타 캡션 링크는 안 눌림, 법·정책은 `skill/health/HEALTH_CHANNEL.md` 2장).
+- 프로필 링크(운영자가 앱에서): `https://health.drkimworld.com/?utm_source=instagram&utm_medium=bio` — 몰 집계에서 '인스타 프로필'로 잡힌다.
+- **다시 연결(토큰 만료·401, 실제로 해 본 길 11-29)**: ① 승인 주소 `https://www.instagram.com/oauth/authorize?client_id=1760771078519770&redirect_uri=https%3A%2F%2Fdrkimworld.com%2F&response_type=code&scope=instagram_business_basic%2Cinstagram_business_content_publish%2Cinstagram_business_manage_comments%2Cinstagram_business_manage_insights` 를 운영자 맥 크롬(세션이 열 수 있음)에서 열고, @drkim_world 비밀번호는 운영자가 넣는다 → 세션이 '허용'. ② 넘어간 `drkimworld.com/?code=…`(1시간·1회용, 도구 출력에선 가려짐) 주소를 운영자가 원격 화면에서 Cmd+C → 휴대폰으로 클립보드가 넘어감. ③ 휴대폰 `ig-connect.yml` Run workflow: code=주소, **target=`instagram-drkim_world`**(기본값은 threads — 그대로 두면 실패). 워크플로가 계정 이름(@drkim_world)을 확인하고 저장. ④ 앱 시크릿이 바뀌었으면 Meta 개발자 → Instagram → API setup with Instagram login → Instagram app secret 'Show'를 같은 방식(맥 Cmd+C → 휴대폰)으로 `HEALTH_IG_APP_SECRET`에. 맥 VPN 때 인스타가 429를 내면 VPN을 끄거나 다른 맥.
+- 금지: 토큰·코드·시크릿을 채팅·로그·커밋에 쓰기, 운영자 대신 비밀번호 입력, @drkimworld(본 채널) 인스타로 건강 글 올리기.
 
 # 블로거
 
