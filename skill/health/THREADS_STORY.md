@@ -79,6 +79,8 @@
 - 쿠팡 링크는 결말이 특정 제품 비교로 바로 이어질 때만 쓴다. 쓸 때는 대가성 문구가 필요하다. 기본은 건강몰 링크 하나다.
 - **12-02 운영자 "커큐민 링크 상품이 안 나오는데":** 링크는 제품이 보이는 곳이어야 한다. 몰에 그 성분 가이드가 없으면 `/guide/`(전체)로 보내지 않는다 — 운영 저장소 `research/supplement_catalog.json` 에서 제품을 골라 `coupang-link-check.yml` 로 확인한 쿠팡 링크와 대가성 문구를 결말에 단다. 이미 올라간 글은 `threads-drkim.yml` mode=selflink 로 제품 링크 답글(이 계정 글에만).
 
+- **12-02 운영자 "딱 그 포스트에서 말한 맥락의 제품들":** 결말 링크의 기본은 글 맞춤 페이지 `https://health.drkimworld.com/p/<slug>/` — 그 글의 기준(형태·함량·조합)에 맞는 제품만 모은 페이지. 운영 저장소 `tools/hw_post_picks.py make` 로 만든다(사이트 `health/post_picks.json`).
+
 ## 5. 대기열에 넣는 법
 **넣을 곳**
 - 사이트 저장소 `phdkimworld/kimworld-site`의 `social/threads_health/queue.json` 배열 끝에 붙인다. 맨 위부터 올라간다.
