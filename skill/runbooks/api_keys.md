@@ -1,6 +1,6 @@
 # API 키 접근 지침 — 모든 세션·에이전트 공통 (2026-12-11 운영자 "api 키 접근 지침 작성")
 
-키를 어디에 두고, 세션이 어떻게 키 없이 API를 쓰고, 막히면 무엇을 하는지 한 장에 모은 문서다. 채널별 세부는 `channel_access.md`, 광고·제휴는 `ads_access.md`, Anthropic·Gemini 크레딧은 `api.md`(전문은 사이트 `docs/LLM_ACCESS.md`)가 기준이다. **키 값은 이 문서·채팅·커밋·로그·파일 어디에도 적지 않는다.** 여기에는 이름과 위치만 적는다.
+키를 어디에 두고, 세션이 어떻게 키 없이 API를 쓰고, 막히면 무엇을 하는지 한 장에 모은 문서다. 채널별 세부는 `channel_access.md`, 광고·제휴는 `ads_access.md`, Anthropic 크레딧은 `api.md`(전문은 사이트 `docs/LLM_ACCESS.md`), 제미나이는 `gemini_access.md`가 기준이다. **키 값은 이 문서·채팅·커밋·로그·파일 어디에도 적지 않는다.** 여기에는 이름과 위치만 적는다.
 
 ## 0. 원칙 다섯 줄
 1. **세션은 키를 갖지 않는다.** 키는 GitHub Actions 비밀값(주로 사이트 저장소 `phdkimworld/kimworld-site`)에만 있다. 세션 셸에 키가 없는 것이 정상이다(`키 없음`·`no_key`는 고장이 아니다).
@@ -16,7 +16,7 @@
 | 워커 관리 API | `KIMWORLD_ADMIN_TOKEN` | analytics-report·api·coupang-stats·weekly-ai | 없음 | Actions 안에서만 |
 | 비공개 기록 push | `OPS_PUSH_TOKEN` | analytics-report·ad-report·coupang-*·d1-query·yt-analytics | 운영자 PAT 만료일 | ops-data |
 | 비밀값 자동 갱신 | `GH_SECRETS_PAT` | token-refresh.yml | 운영자 PAT 만료일(만료되면 Threads·인스타 갱신 멈춤) | channel_access 7장 |
-| LLM | `ANTHROPIC_API_KEY`·`GEMINI_API_KEY` | llm-task·judge·extract·sns-draft·blogger-draft·comment-ai·weekly-ai·health-comments·threads-health-inbox·anthropic-check | 크레딧·월 예산 | api.md |
+| LLM | `ANTHROPIC_API_KEY`·`GEMINI_API_KEY` | llm-task·judge·extract·sns-draft·blogger-draft·comment-ai·weekly-ai·health-comments·threads-health-inbox·anthropic-check | 크레딧·월 예산(제미나이는 무료 등급 한도) | api.md · gemini_access.md |
 | 유튜브(주식) | `YT_CLIENT_ID`·`YT_CLIENT_SECRET`·`YT_REFRESH_TOKEN` (+미디어 Secrets·제작 클라우드 환경) | yt-desc·yt-shop·comment-ai·yt-analytics | 갱신 토큰(동의 화면 '테스트'면 7일) | channel_access 1~6장 |
 | 유튜브(건강월드) | `HEALTH_YT_CLIENT_ID`·`HEALTH_YT_CLIENT_SECRET`·`HEALTH_YT_REFRESH_TOKEN` | health-yt-run·health-yt-check·health-comments·health-search | 같음 | healthworld-ops STATUS '키 경로' |
 | Threads | `THREADS_ACCESS_TOKEN`·`THREADS_USER_ID`·`THREADS_APP_SECRET`, 두 번째 계정 `DRKIM_THREADS_ACCESS_TOKEN` | social·social-comments·threads-drkim·threads-health-post·threads-connect | 60일 → token-refresh.yml(매달 1·15일) | channel_access 7장 |
